@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Грусть и Любовь</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-blue: #0a1931;
+            --deep-blue: #185adb;
+            --light-blue: #47b5ff;
+            --tear-color: #a6e3ff;
+            --text-color: #f5f5f5;
+            --accent-color: #ff7eb3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-phrase {
+            font-size: 3.5rem;
+            text-align: center;
+            margin: 2rem 0;
+            font-weight: 300;
+            line-height: 1.3;
+            position: relative;
+            padding: 2rem;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .main-phrase:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .phrase-text {
+            background: linear-gradient(135deg, #ff7eb3 0%, #47b5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .heart {
+            color: var(--accent-color);
+            display: inline-block;
+            animation: heartbeat 2s infinite;
+            margin: 0 10px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--light-blue) 100%);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 100%);
+        }
+
+        .kittens-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            perspective: 1000px;
+        }
+
+        .kitten {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .kitten:hover {
+            transform: translateY(-10px) rotateY(10deg);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .kitten i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #ffd166;
+        }
+
+        .tear {
+            position: absolute;
+            width: 3px;
+            height: 15px;
+            background: var(--tear-color);
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .message-box {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        .message-box:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hidden-message {
+            display: none;
+            text-align: center;
+            font-style: italic;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .moon {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, #f5f5f5, #d4d4d4);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 600px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-color), var(--light-blue));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .mood-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mood-btn.active {
+            background: var(--accent-color);
+            box-shadow: 0 0 15px rgba(255, 126, 179, 0.5);
+        }
+
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-phrase {
+                font-size: 2.5rem;
+                padding: 1.5rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="moon"></div>
+    <div class="stars" id="stars"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <div class="container">
+        <h1 class="main-phrase">
+            <span class="phrase-text">Иногда боль от любви бывает такой же сильной, как и сама любовь <i class="heart fas fa-heart"></i></span>
+        </h1>
+
+        <div class="controls">
+            <button class="btn" id="changePhraseBtn">
+                <i class="fas fa-sync-alt"></i> Сменить фразу
+            </button>
+            <button class="btn btn-secondary" id="addKittenBtn">
+                <i class="fas fa-cat"></i> Добавить котёнка
+            </button>
+            <button class="btn btn-accent" id="cryBtn">
+                <i class="fas fa-tint"></i> Выпустить слёзы
+            </button>
+            <button class="btn" id="showMessageBtn">
+                <i class="fas fa-envelope"></i> Скрытое сообщение
+            </button>
+        </div>
+
+        <div class="mood-selector">
+            <button class="mood-btn active" data-mood="sad">Грусть</button>
+            <button class="mood-btn" data-mood="love">Любовь</button>
+            <button class="mood-btn" data-mood="hope">Надежда</button>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="message-box">
+            <h3><i class="fas fa-quote-left"></i> Мысли вслух <i class="fas fa-quote-right"></i></h3>
+            <p>Эта боль напоминает мне, что я способен чувствовать так глубоко. И в этой боли я нахожу красоту, потому что она - доказательство того, что я могу любить всем сердцем.</p>
+            <div class="hidden-message" id="hiddenMessage">
+                "Ты значишь для меня больше, чем слова могут выразить. Даже в разлуке, моя любовь к тебе остается такой же сильной."
+            </div>
+        </div>
+
+        <div class="kittens-container" id="kittensContainer">
+            <div class="kitten">
+                <i class="fas fa-cat"></i>
+                <span>Мурзик</span>
+            </div>
+            <div class="kitten">
+                <i class="fas fa-cat"></i>
+                <span>Барсик</span>
+            </div>
+            <div class="kitten">
+                <i class="fas fa-cat"></i>
+                <span>Снежок</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы DOM
+            const changePhraseBtn = document.getElementById('changePhraseBtn');
+            const addKittenBtn = document.getElementById('addKittenBtn');
+            const cryBtn = document.getElementById('cryBtn');
+            const showMessageBtn = document.getElementById('showMessageBtn');
+            const hiddenMessage = document.getElementById('hiddenMessage');
+            const kittensContainer = document.getElementById('kittensContainer');
+            const progressBar = document.getElementById('progressBar');
+            const moodBtns = document.querySelectorAll('.mood-btn');
+            const starsContainer = document.getElementById('stars');
+            const particlesContainer = document.getElementById('particles');
+            const phraseText = document.querySelector('.phrase-text');
+            const mainPhrase = document.querySelector('.main-phrase');
+
+            // Массивы данных
+            const phrases = [
+                "Иногда боль от любви бывает такой же сильной, как и сама любовь ❤️",
+                "Сердце разрывается от любви, которую нельзя выразить 💔",
+                "Любовь оставляет следы не только в памяти, но и в душе ✨",
+                "Самые красивые цветы часто растут из самой глубокой боли 🌸",
+                "Ты в каждом моём вздохе и в каждой слезе, которую я проливаю 😢",
+                "Любовь – это когда боль становится сладкой, а грусть – прекрасной 💫",
+                "Иногда самое болезненное – это помнить, как было хорошо 🕯️",
+                "Моя душа плачет от любви, которая не находит выхода 🎭"
+            ];
+
+            const kittenNames = ["Мурзик", "Барсик", "Снежок", "Рыжик", "Пушистик", "Компот", "Симба", "Луна", "Звездочка", "Облачко"];
+
+            // Создание звездного неба
+            function createStars() {
+                for (let i = 0; i < 150; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    star.style.width = `${Math.random() * 3}px`;
+                    star.style.height = star.style.width;
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.animationDelay = `${Math.random() * 5}s`;
+                    starsContainer.appendChild(star);
+                }
+            }
+
+            // Смена фразы
+            function changePhrase() {
+                const randomIndex = Math.floor(Math.random() * phrases.length);
+                phraseText.innerHTML = phrases[randomIndex];
+                
+                // Анимация изменения
+                mainPhrase.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    mainPhrase.style.transform = 'scale(1)';
+                }, 300);
+                
+                // Создание частиц
+                createParticles(50);
+            }
+
+            // Добавление котенка
+            function addKitten() {
+                const kitten = document.createElement('div');
+                kitten.classList.add('kitten');
+                
+                const randomName = kittenNames[Math.floor(Math.random() * kittenNames.length)];
+                
+                kitten.innerHTML = `
+                    <i class="fas fa-cat"></i>
+                    <span>${randomName}</span>
+                `;
+                
+                // Анимация появления
+                kitten.style.opacity = '0';
+                kitten.style.transform = 'scale(0)';
+                
+                kittensContainer.appendChild(kitten);
+                
+                setTimeout(() => {
+                    kitten.style.transition = 'all 0.5s ease';
+                    kitten.style.opacity = '1';
+                    kitten.style.transform = 'scale(1)';
+                }, 10);
+                
+                // Интерактивность котенка
+                kitten.addEventListener('click', function() {
+                    this.style.background = 'rgba(255, 126, 179, 0.2)';
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.background = 'rgba(255, 255, 255, 0.1)';
+                        this.style.transform = 'scale(1)';
+                    }, 500);
+                    
+                    // Создание сердечек
+                    createHearts(5, this.getBoundingClientRect().left + 75, this.getBoundingClientRect().top + 75);
+                });
+                
+                // Обновление прогресс-бара
+                updateProgressBar();
+            }
+
+            // Создание слез
+            function createTears(count) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const tear = document.createElement('div');
+                        tear.classList.add('tear');
+                        
+                        // Случайная позиция
+                        tear.style.left = `${Math.random() * 100}%`;
+                        tear.style.animationDuration = `${3 + Math.random() * 4}s`;
+                        tear.style.width = `${1 + Math.random() * 3}px`;
+                        tear.style.height = `${10 + Math.random() * 20}px`;
+                        
+                        document.body.appendChild(tear);
+                        
+                        // Удаление слезы после анимации
+                        setTimeout(() => {
+                            tear.remove();
+                        }, 6000);
+                    }, i * 200);
+                }
+                
+                // Создание частиц
+                createParticles(30);
+            }
+
+            // Создание частиц
+            function createParticles(count) {
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Случайная позиция в области фразы
+                    const phraseRect = mainPhrase.getBoundingClientRect();
+                    const x = phraseRect.left + Math.random() * phraseRect.width;
+                    const y = phraseRect.top + Math.random() * phraseRect.height;
+                    
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    particle.style.background = i % 2 === 0 ? '#47b5ff' : '#ff7eb3';
+                    
+                    particlesContainer.appendChild(particle);
+                    
+                    // Анимация частицы
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 50 + Math.random() * 100;
+                    const duration = 1 + Math.random() * 2;
+                    
+                    particle.animate([
+                        { transform: `translate(0, 0)`, opacity: 1 },
+                        { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.2, 0, 0.8, 1)'
+                    });
+                    
+                    // Удаление частицы после анимации
+                    setTimeout(() => {
+                        particle.remove();
+                    }, duration * 1000);
+                }
+            }
+
+            // Создание сердечек
+            function createHearts(count, x, y) {
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart" style="color: #ff7eb3;"></i>';
+                    heart.style.position = 'fixed';
+                    heart.style.left = `${x}px`;
+                    heart.style.top = `${y}px`;
+                    heart.style.fontSize = '1.5rem';
+                    heart.style.zIndex = '10';
+                    heart.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Анимация сердечка
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 50 + Math.random() * 100;
+                    const duration = 1 + Math.random() * 2;
+                    
+                    heart.animate([
+                        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                        { transform: `translate(${Math.cos(angle) * distance}px, ${-Math.abs(Math.sin(angle) * distance)}px) scale(1.5)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.2, 0, 0.8, 1)'
+                    });
+                    
+                    // Удаление сердечка после анимации
+                    setTimeout(() => {
+                        heart.remove();
+                    }, duration * 1000);
+                }
+            }
+
+            // Обновление прогресс-бара
+            function updateProgressBar() {
+                const kittenCount = kittensContainer.children.length;
+                const progress = Math.min((kittenCount / 10) * 100, 100);
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    progressBar.style.background = 'linear-gradient(90deg, #ff7eb3, #47b5ff, #6a11cb)';
+                }
+            }
+
+            // Смена настроения
+            function setMood(mood) {
+                // Обновление активной кнопки
+                moodBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.mood === mood) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Изменение фона в зависимости от настроения
+                let gradient;
+                switch(mood) {
+                    case 'sad':
+                        gradient = 'linear-gradient(135deg, #0a1931 0%, #1a1a2e 50%, #16213e 100%)';
+                        break;
+                    case 'love':
+                        gradient = 'linear-gradient(135deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%)';
+                        break;
+                    case 'hope':
+                        gradient = 'linear-gradient(135deg, #0a1931 0%, #185adb 50%, #47b5ff 100%)';
+                        break;
+                }
+                
+                document.body.style.background = gradient;
+                
+                // Создание частиц
+                createParticles(20);
+            }
+
+            // Обработчики событий
+            changePhraseBtn.addEventListener('click', changePhrase);
+            addKittenBtn.addEventListener('click', addKitten);
+            cryBtn.addEventListener('click', () => createTears(15));
+            showMessageBtn.addEventListener('click', () => {
+                hiddenMessage.style.display = hiddenMessage.style.display === 'block' ? 'none' : 'block';
+            });
+
+            moodBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setMood(btn.dataset.mood);
+                });
+            });
+
+            // Инициализация
+            createStars();
+            updateProgressBar();
+            
+            // Автоматическое создание слез каждые 10 секунд
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    createTears(3);
+                }
+            }, 10000);
+            
+            // Автоматическая смена фраз каждые 20 секунд
+            setInterval(changePhrase, 20000);
+        });
+    </script>
+</body>
+  </html>
